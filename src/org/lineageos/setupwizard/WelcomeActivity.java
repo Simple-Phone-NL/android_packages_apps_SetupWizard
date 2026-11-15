@@ -50,7 +50,7 @@ public class WelcomeActivity extends SubBaseActivity {
             emergButton.setOnClickListener(
                     view -> startSubactivity(new Intent(ACTION_EMERGENCY_DIAL)));
 
-            FooterButtonStyleUtils.applySecondaryButtonPartnerResource(this, emergButton, true);
+            FooterButtonStyleUtils.applyPrimaryButtonPartnerResource(this, emergButton, true);
         } else {
             emergButton.setVisibility(View.GONE);
         }
@@ -64,6 +64,7 @@ public class WelcomeActivity extends SubBaseActivity {
         }
 
         if (Build.TYPE.equals("eng")) {
+            FooterButtonStyleUtils.applyPrimaryButtonPartnerResource(this, skipButton, true);
             skipButton.setVisibility(View.VISIBLE);
             skipButton.setOnClickListener(v -> {
                 SetupWizardUtils.finishSetupWizard(WelcomeActivity.this);

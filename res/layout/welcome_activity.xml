@@ -98,7 +98,7 @@
 
             <Button
                 android:id="@+id/emerg_dialer"
-                style="@style/SudGlifButton.Secondary"
+                style="@style/SudGlifButton.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/emergency_call" />
@@ -110,7 +110,7 @@
 
             <Button
                 android:id="@+id/skip"
-                style="@style/SudGlifButton.Secondary"
+                style="@style/SudGlifButton.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/skip"

@@ -34,7 +34,7 @@ public class NavigationLayout extends RelativeLayout {
         mNextButton = findViewById(R.id.navbar_next);
         mSkipButton = findViewById(R.id.navbar_skip);
         FooterButtonStyleUtils.applyPrimaryButtonPartnerResource(context, mNextButton, true);
-        FooterButtonStyleUtils.applySecondaryButtonPartnerResource(context, mSkipButton, true);
+        FooterButtonStyleUtils.applyPrimaryButtonPartnerResource(context, mSkipButton, true);
 
         TypedArray a = context.getTheme().obtainStyledAttributes(
                 attrs, R.styleable.NavigationLayout, 0, 0);
