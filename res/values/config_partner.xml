@@ -8,4 +8,9 @@
     <bool name="dynamic_color_enabled">true</bool>
     <bool name="full_dynamic_color_enabled">true</bool>
     <bool name="show_payment_action">false</bool>
+
+    <!-- A non-transparent secondary button background makes setupcompat render
+         secondary footer buttons (e.g. "Skip") with the primary button style. -->
+    <color name="setup_compat_footer_secondary_button_bg_color">@android:color/system_accent1_600</color>
+    <color name="setup_compat_footer_secondary_button_text_color">@android:color/system_accent1_0</color>
 </resources>

@@ -50,7 +50,7 @@ public class WelcomeActivity extends SubBaseActivity {
             emergButton.setOnClickListener(
                     view -> startSubactivity(new Intent(ACTION_EMERGENCY_DIAL)));
 
-            FooterButtonStyleUtils.applyPrimaryButtonPartnerResource(this, emergButton, true);
+            FooterButtonStyleUtils.applySecondaryButtonPartnerResource(this, emergButton, true);
         } else {
             emergButton.setVisibility(View.GONE);
         }
