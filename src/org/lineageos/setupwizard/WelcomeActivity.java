@@ -8,9 +8,12 @@ package org.lineageos.setupwizard;
 
 import static org.lineageos.setupwizard.SetupWizardApp.ACTION_EMERGENCY_DIAL;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Build;
+import android.os.SystemClock;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -24,6 +27,16 @@ public class WelcomeActivity extends SubBaseActivity {
 
     private static final String ACTION_ACCESSIBILITY_SETTINGS =
             "android.settings.ACCESSIBILITY_SETTINGS_FOR_SUW";
+
+    // Hidden entry to the hardware test (SimpleHardwareTest): tap the logo
+    // HARDWARE_TEST_TAPS times, each within HARDWARE_TEST_TAP_WINDOW_MS of the last.
+    private static final String ACTION_HARDWARE_TEST = "com.simplephone.hardwaretest.START";
+    private static final String HARDWARE_TEST_PACKAGE = "com.simplephone.hardwaretest";
+    private static final int HARDWARE_TEST_TAPS = 5;
+    private static final long HARDWARE_TEST_TAP_WINDOW_MS = 1000;
+
+    private int mLogoTaps;
+    private long mLastLogoTap;
 
     @Override
     protected void onStartSubactivity() {
@@ -44,6 +57,8 @@ public class WelcomeActivity extends SubBaseActivity {
                         view -> startSubactivity(new Intent(ACTION_ACCESSIBILITY_SETTINGS)));
 
         FooterButtonStyleUtils.applyPrimaryButtonPartnerResource(this, startButton, true);
+
+        findViewById(R.id.brand_logo).setOnClickListener(view -> onLogoTapped());
 
         if (SetupWizardUtils.hasTelephony(this)) {
             setSkipText(R.string.emergency_call);
@@ -69,6 +84,23 @@ public class WelcomeActivity extends SubBaseActivity {
             skipButton.setOnClickListener(v -> {
                 SetupWizardUtils.finishSetupWizard(WelcomeActivity.this);
             });
+        }
+    }
+
+    private void onLogoTapped() {
+        long now = SystemClock.elapsedRealtime();
+        mLogoTaps = now - mLastLogoTap <= HARDWARE_TEST_TAP_WINDOW_MS ? mLogoTaps + 1 : 1;
+        mLastLogoTap = now;
+        if (mLogoTaps < HARDWARE_TEST_TAPS) {
+            return;
+        }
+        mLogoTaps = 0;
+        try {
+            // Started on its own, not as a wizard step: when it closes the
+            // welcome screen is simply shown again.
+            startActivity(new Intent(ACTION_HARDWARE_TEST).setPackage(HARDWARE_TEST_PACKAGE));
+        } catch (ActivityNotFoundException e) {
+            Log.w("WelcomeActivity", "Hardware test is not installed", e);
         }
     }
 

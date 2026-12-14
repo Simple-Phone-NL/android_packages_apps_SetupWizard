@@ -47,6 +47,13 @@
         android:name="org.lineageos.setupwizard.SETUP_FINISHED"
         android:permission="lineageos.permission.FINISH_SETUP" />
 
+    <!-- The hidden hardware test, opened by tapping the welcome logo five
+         times. Without this the package is invisible to us and the explicit
+         start would fail. -->
+    <queries>
+        <package android:name="com.simplephone.hardwaretest" />
+    </queries>
+
     <application
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
