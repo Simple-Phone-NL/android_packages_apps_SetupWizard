@@ -124,10 +124,10 @@
     <WizardAction wizard:script="android.resource://com.google.android.setupwizard/xml/wizard_script_no_account_flow" id="no_account_flow">
         <result wizard:action="device_specific" />
     </WizardAction>
-    <WizardAction wizard:script="android.resource://com.google.android/setupwizard/xml/wizard_script_post_dpm_user_flow" id="post_dpm_user_flow">
+    <WizardAction wizard:script="android.resource://com.google.android.setupwizard/xml/wizard_script_post_dpm_user_flow" id="post_dpm_user_flow">
         <result wizard:action="device_specific" />
     </WizardAction>
-    <WizardAction wizard:script="android.resource://com.google.android/setupwizard/xml/wizard_script_qr_provision_flow" id="qr_provision_flow">
+    <WizardAction wizard:script="android.resource://com.google.android.setupwizard/xml/wizard_script_qr_provision_flow" id="qr_provision_flow">
         <result wizard:action="device_specific" />
     </WizardAction>
     <!--
